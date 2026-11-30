@@ -1,0 +1,25 @@
+<form id="quick-booking" class="quick-booking" action="/#booking" method="get" aria-labelledby="quick-booking-title">
+  <h2 id="quick-booking-title">{{ tr('Бронь столика', 'Үстелді брондау') }}</h2>
+  <label class="quick-booking-field">
+    <span>{{ tr('Дата', 'Күні') }}</span>
+    <input type="date" name="date" value="{{ booking_day.isoformat() }}" min="{{ restaurant_time[:10] }}" required>
+  </label>
+  <label class="quick-booking-field">
+    <span>{{ tr('Время', 'Уақыты') }}</span>
+    <select name="time" required>
+      {% for time in ['17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30'] %}
+      <option value="{{ time }}"{% if time == '19:00' %} selected{% endif %}{% if booking_day.isoformat() == restaurant_time[:10] and time <= restaurant_time[11:16] %} disabled{% endif %}>{{ time }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="quick-booking-field">
+    <span>{{ tr('Гости', 'Қонақтар') }}</span>
+    <select name="guests" required>
+      {% for count in range(1, 9) %}
+      <option value="{{ count }}"{% if count == 2 %} selected{% endif %}>{{ count }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button class="quick-booking-submit" type="submit">{{ tr('Найти столик', 'Үстел табу') }}</button>
+  <p id="quick-booking-notice" class="quick-booking-notice" role="alert" hidden>{{ tr('Это время уже прошло. Проверьте новое время.', 'Бұл уақыт өтіп кетті. Жаңа уақытты тексеріңіз.') }}</p>
+</form>

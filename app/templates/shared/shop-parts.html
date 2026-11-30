@@ -1,0 +1,43 @@
+{% macro crumb(href, ru, kk) -%}
+<a class="co-back" href="{{ href }}"><span aria-hidden="true">←</span> {{ tr(ru, kk) }}</a>
+{%- endmacro %}
+
+{% macro dish_entry(dish) %}
+{% set dish_url = '/menu/' ~ dish.id ~ ('?from=' ~ (menu_source|urlencode) if menu_source else '') %}
+<article class="co-entry">
+  <div class="co-entry-main">
+    <div class="co-entry-facts"><span>{{ categories_by_id.get(dish.category_id, '') }}</span>
+      {% if dish.weight_g %}<span>{{ dish.weight_g }} {{ tr('г','г') }}</span>{% endif %}
+      {% if dish.review_count %}<span aria-label="{{ tr('Рейтинг','Баға') }}">★ {{ '%.1f'|format(dish.rating) }}</span>{% endif %}
+    </div>
+    <h2><a href="{{ dish_url }}">{{ tr(dish.name_ru, dish.name_kk) }}</a></h2>
+    <p class="co-entry-desc">{{ tr(dish.description_ru, dish.description_kk) }}</p>
+    {% if dish.image_url %}<a class="co-thumb" href="{{ dish_url }}" aria-hidden="true" tabindex="-1"><img src="{{ dish.image_url }}" alt="" width="152" height="100" loading="lazy"></a>{% endif %}
+  </div>
+  <div class="co-entry-tail">
+    <strong class="co-price">{{ money(dish.price_tiyn) }}</strong>
+    {% if dish.available %}
+    <form method="post" data-command="add"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="dish_id" value="{{ dish.id }}">
+      {% set add_label = tr('Добавить в корзину','Себетке қосу') ~ ' · ' ~ tr(dish.name_ru, dish.name_kk) %}
+      <button class="co-add" type="submit" aria-label="{{ add_label }}" title="{{ add_label }}"><span aria-hidden="true">+</span></button>
+    </form>
+    {% else %}<span class="co-unavailable">{{ tr('Стоп-лист', 'Уақытша жоқ') }}</span>{% endif %}
+  </div>
+</article>
+{% endmacro %}
+
+{% macro empty(title, description, url, action) %}
+<section class="co-empty"><h2>{{ title }}</h2><p>{{ description }}</p><a class="co-btn" href="{{ url }}">{{ action }}</a></section>
+{% endmacro %}
+
+{% macro paging(data) %}
+{% if data.pages > 1 %}
+<nav class="co-paging" data-co-persist="pagination" aria-label="{{ tr('Страницы', 'Беттер') }}">
+  {% if data.page > 1 %}<a href="{{ page_url(data.page - 1) }}" aria-label="{{ tr('Предыдущая страница', 'Алдыңғы бет') }}">←</a>{% endif %}
+  {% for n in page_numbers %}
+    {% if n %}<a href="{{ page_url(n) }}" {% if n == data.page %}aria-current="page"{% endif %}>{{ n }}</a>{% else %}<span>…</span>{% endif %}
+  {% endfor %}
+  {% if data.page < data.pages %}<a href="{{ page_url(data.page + 1) }}" aria-label="{{ tr('Следующая страница', 'Келесі бет') }}">→</a>{% endif %}
+</nav>
+{% endif %}
+{% endmacro %}

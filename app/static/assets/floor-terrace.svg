@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="420" viewBox="0 0 780 420" preserveAspectRatio="none" fill="none">
+  <defs>
+    <pattern id="slats" patternUnits="userSpaceOnUse" width="15" height="15" patternTransform="rotate(20)">
+      <path d="M2 0v15" stroke="#6b806a" stroke-width="2"/>
+    </pattern>
+    <g id="post" fill="#58725c" stroke="#879982"><rect width="7" height="7" rx="1"/></g>
+  </defs>
+  <g id="rail" stroke="#728771">
+    <path d="M355 373H44V32h692v341H425" stroke-width="2.5"/>
+    <path d="M355 368H49V37h682v331H425" stroke-width=".75"/>
+    <path d="M45 213V73m691 140V73M86 371h239m136 0h240" stroke="#526b55" stroke-width="6" stroke-dasharray="1 6"/>
+    <use href="#post" x="41" y="29"/><use href="#post" x="41" y="196"/><use href="#post" x="41" y="369"/>
+    <use href="#post" x="733" y="29"/><use href="#post" x="733" y="196"/><use href="#post" x="733" y="369"/>
+    <use href="#post" x="351" y="369"/><use href="#post" x="422" y="369"/>
+  </g>
+  <g id="pergola">
+    <rect x="142" y="35" width="494" height="31" fill="#294235" stroke="#6d8167"/>
+    <rect x="145" y="38" width="488" height="25" fill="url(#slats)"/>
+    <path d="M142 66h494" stroke="#85967c" stroke-width="2"/>
+  </g>
+  <g id="threshold" stroke="#71866e" stroke-width=".8">
+    <path d="M355 374h70m-70 5h70m-70 5h70"/>
+  </g>
+</svg>

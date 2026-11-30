@@ -1,0 +1,36 @@
+<section id="admin-view" class="page-width workspace-view" aria-labelledby="admin-title" hidden>
+  <a href="#home" class="back-link"><span class="ui-icon" aria-hidden="true">chevron_left</span> {{ tr('В ресторан', 'Мейрамханаға') }}</a>
+  <header class="admin-header">
+    <div>
+      <h1 id="admin-title" tabindex="-1">{{ tr('Управление залом', 'Залды басқару') }}</h1>
+      <p>{{ tr('Следите за загрузкой и управляйте бронями гостей.', 'Залдың толуын бақылап, қонақтардың брондарын басқарыңыз.') }}</p>
+    </div>
+    <div id="admin-controls"></div>
+  </header>
+  <form id="journal-filters" class="journal-filters" role="search">
+    <label>{{ tr('Поиск по имени, телефону или номеру', 'Аты, телефоны немесе нөмірі бойынша іздеу') }}<input name="q" type="search" maxlength="100"></label>
+    <label>{{ tr('Статус', 'Күйі') }}<select name="status"></select></label>
+    <a href="/admin/menu">{{ tr('Блюда и промокоды', 'Тағамдар мен промокодтар') }} <span class="ui-icon" aria-hidden="true">arrow_forward</span></a>
+  </form>
+  <div class="admin-layout">
+    <section class="floor-card" aria-labelledby="admin-floor-title">
+      <header class="floor-card-head">
+        <div>
+          <h2 id="admin-floor-title">{{ tr('Схема зала', 'Зал сызбасы') }}</h2>
+          <p>{{ tr('Выберите столик, чтобы посмотреть его брони.', 'Брондарды көру үшін үстелді таңдаңыз.') }}</p>
+        </div>
+        <div class="zone-switch" role="group" aria-label="{{ tr('Зона ресторана', 'Мейрамхана аймағы') }}">
+          <button type="button" class="zone-button is-active" data-zone="main" aria-pressed="true">{{ tr('Основной зал', 'Негізгі зал') }}</button>
+          <button type="button" class="zone-button" data-zone="terrace" aria-pressed="false">{{ tr('Терраса', 'Терраса') }}</button>
+        </div>
+      </header>
+      <div id="admin-floor" class="floor-mount"></div>
+      <ul class="floor-legend" aria-label="{{ tr('Обозначения на схеме', 'Сызбадағы белгілер') }}">
+        <li><span class="status-dot status-dot-free"></span>{{ tr('Свободно', 'Бос') }}</li>
+        <li><span class="status-dot status-dot-reserved"></span>{{ tr('Занято', 'Бос емес') }}</li>
+        <li><span class="status-dot status-dot-selected"></span>{{ tr('Выбрано', 'Таңдалған') }}</li>
+      </ul>
+    </section>
+    <section id="admin-list" class="admin-list" aria-label="{{ tr('Брони гостей', 'Қонақтар брондары') }}"></section>
+  </div>
+</section>

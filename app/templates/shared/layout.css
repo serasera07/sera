@@ -1,0 +1,206 @@
+/* Шапка, обложка и сетка основных страниц. */
+:root {
+  --restaurant-width: 1320px;
+  --restaurant-gutter: clamp(18px, 4.2vw, 70px);
+  --restaurant-title: clamp(32px, 4.3vw, 62px);
+  --restaurant-header-height: 70px;
+}
+
+.restaurant-header {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.restaurant-header-inner {
+  display: grid;
+  grid-template-columns: minmax(145px, 1fr) auto minmax(210px, 1fr);
+  align-items: center;
+  gap: 0 clamp(18px, 3.6vw, 54px);
+  width: min(calc(100% - 2 * var(--restaurant-gutter)), var(--restaurant-width));
+  min-height: var(--restaurant-header-height);
+  margin-inline: auto;
+}
+.restaurant-wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  margin-left: -.04em;
+  color: var(--pine);
+  font: italic 500 clamp(31px, 3.15vw, 49px)/1 var(--title-font);
+  letter-spacing: -.08em;
+  text-decoration: none;
+}
+.restaurant-tabs, .restaurant-utilities {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.restaurant-tabs { gap: 0 clamp(19px, 3vw, 44px); }
+.restaurant-utilities { gap: 0 clamp(12px, 1.65vw, 24px); }
+.restaurant-tabs a, .restaurant-utilities a {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.restaurant-tabs a { font-size: clamp(13px, 1.05vw, 16px); font-weight: 600; }
+.restaurant-utilities a { font-size: clamp(12px, .98vw, 14px); font-weight: 500; }
+.restaurant-header a:focus-visible { outline-color: var(--pine); outline-offset: 3px; }
+.restaurant-header a:is(:hover, [aria-current]) { color: var(--pine); }
+.restaurant-tabs a::after {
+  position: absolute;
+  inset: auto 0 3px;
+  height: 2px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.restaurant-tabs a:is(:hover, [aria-current])::after { transform: scaleX(1); }
+.restaurant-utilities a[aria-current] { text-decoration: underline; text-underline-offset: .32em; }
+
+.restaurant-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(320px, 28vw, 460px);
+  background: #201b13;
+  color: #fff5e5;
+}
+.restaurant-hero-image, .restaurant-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.restaurant-hero-image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 63%;
+}
+.restaurant-hero::after {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, #141713e3, #171a1480 42%, #171a141c 69%, transparent 90%),
+              linear-gradient(0deg, #17161028, transparent 43%);
+}
+.restaurant-hero-inner {
+  width: min(calc(100% - 2 * var(--restaurant-gutter)), var(--restaurant-width));
+  margin-inline: auto;
+  padding-block: 36px 42px;
+}
+.restaurant-hero h1 {
+  font: 500 clamp(41px, 5.15vw, 78px)/1.06 var(--title-font);
+  letter-spacing: -.045em;
+}
+.restaurant-hero h1:focus { outline: none; }
+.restaurant-hero-location {
+  margin-bottom: 14px;
+  color: #f9e5c4;
+  font: 500 clamp(11px, .95vw, 14px)/1.35 var(--ui-font);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.restaurant-content {
+  width: min(calc(100% - 2 * var(--restaurant-gutter)), var(--restaurant-width));
+  margin-inline: auto;
+  padding-block: clamp(22px, 2.4vw, 35px) clamp(28px, 4vw, 64px);
+  scroll-margin-top: calc(var(--restaurant-header-height) + 14px);
+}
+.restaurant-content :is(#spaces, #contacts, #season-menu) { scroll-margin-top: calc(var(--restaurant-header-height) + 14px); }
+.restaurant-content :is(.access-panel, .account-sheet, .commerce) { margin-top: 0; }
+.restaurant-content :is(.about-panel, .co-sheet) { padding-bottom: 0; }
+.restaurant-content :is(.access-panel, .account-sheet, .commerce) h1,
+.restaurant-content #guest-title {
+  font-size: var(--restaurant-title);
+  line-height: 1.06;
+  letter-spacing: -.043em;
+}
+.restaurant-content :is(.access-panel, #guest-form) { max-width: 665px; }
+.restaurant-content .booking-spread {
+  display: block;
+  min-height: 0;
+}
+.restaurant-content .booking-panel { padding: 0; background: none; }
+.restaurant-content #guest-title { margin: 0 0 clamp(14px, 2.5vw, 28px); }
+.restaurant-content .floor-mount { margin-inline: 0; }
+.restaurant-content .floor-card h2 { font-size: clamp(24px, 3.1vw, 41px); }
+.restaurant-content .guest-summary .summary-copy strong { font-size: clamp(25px, 3.4vw, 42px); }
+body:has(#main-content.restaurant-content) .site-footer { margin-inline: auto; }
+
+body:has(#admin-view:not([hidden])) .restaurant-content { width: 100%; }
+#staff-header .masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (min-width: 940px) {
+  #guest-view .booking-panel {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(290px, .71fr) minmax(0, 1.29fr);
+    grid-template-areas: "title title" "form plan" "summary plan" ". plan";
+    grid-template-rows: auto auto auto 1fr;
+    gap: 0 clamp(28px, 4.4vw, 66px);
+  }
+  #guest-title { grid-area: title; }
+  #guest-form { grid-area: form; }
+  #guest-view .floor-card { grid-area: plan; margin-top: 0; }
+  #guest-view .guest-summary { grid-area: summary; grid-template-columns: minmax(0, 1fr); margin-top: 25px; }
+  #guest-view .booking-submit { grid-area: auto; }
+  #guest-view .booking-fields { gap: clamp(12px, 1.4vw, 22px); }
+  #guest-view .slot-button { font-size: clamp(15px, 1.45vw, 21px); }
+  #guest-view :is(.booking-date-control, .booking-party-control) {
+    gap: 7px;
+    padding-inline: 3px 24px;
+    font-size: clamp(16px, 1.35vw, 21px);
+  }
+  #guest-view .booking-date-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  #guest-view :is(.booking-date-control, .booking-party-control)::after { right: 8px; }
+}
+
+@media (max-width: 760px) {
+  :root { --restaurant-header-height: 98px; }
+  .restaurant-header-inner {
+    grid-template: "brand utility" minmax(51px, auto) "main main" minmax(44px, auto) / auto 1fr;
+    gap: 0 10px;
+  }
+  .restaurant-wordmark { grid-area: brand; }
+  .restaurant-utilities { grid-area: utility; }
+  .restaurant-switcher { grid-area: main; border-top: 1px solid var(--line); }
+  .restaurant-tabs { justify-content: space-between; }
+  .restaurant-hero { min-height: clamp(243px, 49vw, 350px); }
+  .restaurant-hero-inner { padding-block: 27px 30px; }
+  .restaurant-hero h1 { font-size: clamp(32px, 7vw, 53px); }
+  .restaurant-hero-image { object-position: 56% 57%; }
+}
+
+@media (max-width: 390px) {
+  .restaurant-utilities { gap: 0 9px; }
+  .restaurant-utilities a { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .restaurant-header { view-transition-name: atelier-header; }
+  .restaurant-tabs a::after { transition: transform var(--motion-fast) var(--motion-ease); }
+  .restaurant-header a { transition: color var(--motion-fast) ease; }
+}
+
+@media (scripting: none) {
+  body:has(#guest-view :target) #guest-view { display: block !important; }
+  body:has(#guest-view :target) :is(#home-view, #restaurant-hero, #quick-booking) { display: none; }
+}
+
+@media (forced-colors: active) {
+  .restaurant-tabs a[aria-current="page"] { text-decoration: underline; color: LinkText; }
+}

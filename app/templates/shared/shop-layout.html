@@ -1,0 +1,11 @@
+{% extends "shared/shop-fragment.html" if commerce_fragment else "shared/base.html" %}
+{% block head %}{{ super() }}<link rel="stylesheet" href="/static/css/shared/shop-layout.css">{% endblock %}
+{% block content %}
+<div class="commerce{% if request.url.path == '/admin/menu' %} commerce-admin{% endif %}">
+  <div class="co-sheet" data-co-page="{{ request.url.path }}">{% block shop %}{% endblock %}</div>
+  <p class="visually-hidden" role="status" data-co-announcement></p>
+  <div class="co-toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="co-note">{{ tr('Для изменения корзины и отправки форм включите JavaScript в браузере.', 'Себетті өзгерту және формаларды жіберу үшін браузерде JavaScript функциясын қосыңыз.') }}</p></noscript>
+</div>
+{% endblock %}
+{% block scripts %}{{ super() }}<script src="/static/commerce.js" defer></script>{% endblock %}

@@ -1,0 +1,63 @@
+{% from 'booking/floor-plan.html' import initial_plan with context %}
+<section id="guest-view" class="booking-spread" aria-labelledby="guest-title" hidden>
+  <span id="booking" class="visually-hidden" aria-hidden="true"></span>
+  <span id="booking/main" class="visually-hidden" aria-hidden="true"></span>
+  <span id="booking/terrace" class="visually-hidden" aria-hidden="true"></span>
+  <div class="booking-panel">
+    <h1 id="guest-title" tabindex="-1">{{ tr('Бронирование', 'Брондау') }}</h1>
+    <noscript><p class="booking-js-note">{{ tr('Включите JavaScript, чтобы выбрать и забронировать столик.', 'Үстелді таңдап, брондау үшін JavaScript қосыңыз.') }}</p></noscript>
+    <section id="guest-form" class="booking-form" aria-label="{{ tr('Параметры бронирования', 'Брондау параметрлері') }}">
+      <div class="booking-fields">
+        <div class="booking-field"><span class="field-label">{{ tr('Дата', 'Күні') }}</span>
+          <span class="booking-date-control"><span class="ui-icon" aria-hidden="true">calendar_today</span><time datetime="{{ booking_day }}">{{ booking_day.day }} {{ months[booking_day.month - 1] }}</time></span>
+        </div>
+        <div class="booking-field"><span class="field-label">{{ tr('Гости', 'Қонақтар') }}</span>
+          <span class="booking-party-control">{{ tr('2 гостя', '2 қонақ') }}</span>
+        </div>
+      </div>
+      <div class="booking-time"><div class="booking-time-heading"><p class="field-label">{{ tr('Время', 'Уақыты') }}</p>
+        <button type="button" class="time-disclosure" data-action="toggle-times" aria-expanded="false">{{ tr('Все часы', 'Барлық уақыт') }}</button></div>
+        <div class="slot-grid">{% for time in ['18:00', '18:30', '19:00', '19:30'] %}
+          <button type="button" class="slot-button" aria-pressed="{{ 'true' if time == '19:00' else 'false' }}" data-time="{{ time }}"
+                  {% if booking_day.isoformat() == restaurant_time[:10] and time <= restaurant_time[11:16] %}disabled{% endif %}>{{ time }}</button>
+        {% endfor %}</div>
+      </div>
+    </section>
+
+    <section class="floor-card" aria-labelledby="guest-floor-title">
+      <header class="floor-card-head">
+        <h2 id="guest-floor-title">{{ tr('Выберите столик', 'Үстелді таңдаңыз') }}</h2>
+        <div class="zone-switch" role="group" aria-label="{{ tr('Зона ресторана', 'Мейрамхана аймағы') }}">
+          <button type="button" class="zone-button is-active" data-zone="main" aria-pressed="true">{{ tr('Основной зал', 'Негізгі зал') }}</button>
+          <button type="button" class="zone-button" data-zone="terrace" aria-pressed="false">{{ tr('Терраса', 'Терраса') }}</button>
+        </div>
+      </header>
+      <div id="guest-floor" class="floor-mount">{{ initial_plan(booking_tables, booking_calendar, suggested_table) }}</div>
+      <div id="mobile-selection" class="mobile-selection" hidden>
+        <div class="mobile-selection-copy">
+          <strong data-mobile-table></strong>
+          <span data-mobile-party></span>
+        </div>
+        <button type="button" class="primary-button" data-action="book">{{ tr('Продолжить', 'Жалғастыру') }} <span class="ui-icon" aria-hidden="true">arrow_forward</span></button>
+      </div>
+      <ul class="floor-legend" aria-label="{{ tr('Обозначения на схеме', 'Сызбадағы белгілер') }}">
+        <li><span class="status-dot status-dot-free"></span>{{ tr('Свободен', 'Бос') }}</li>
+        <li><span class="status-dot status-dot-selected"></span>{{ tr('Предложен', 'Ұсынылған') if suggested_table else tr('Выбран', 'Таңдалған') }}</li>
+        <li><span class="status-dot status-dot-reserved"></span>{{ tr('Занят', 'Бос емес') }}</li>
+        <li data-capacity-legend hidden><span class="status-dot status-dot-unavailable"></span>{{ tr('Мало мест', 'Орын аз') }}</li>
+      </ul>
+    </section>
+
+    <section id="guest-summary" class="guest-summary" aria-label="{{ tr('Сводка бронирования', 'Брондау мәліметтері') }}">
+      <div class="booking-summary{{ '' if suggested_table else ' is-empty' }}"><div class="summary-copy">
+        <strong>{{ tr('Столик', 'Үстел') ~ ' ' ~ suggested_table.id if suggested_table else tr('Нет подходящего стола', 'Лайықты үстел жоқ') }}</strong>
+        {% if suggested_table %}
+          {% set table_location_kk = {'У окна':'Терезе жанында', 'В основном зале':'Негізгі залда', 'В центре зала':'Залдың ортасында', 'Рядом с баром':'Бардың жанында'} %}
+          <span class="summary-meta">{{ tr(suggested_table.location, table_location_kk.get(suggested_table.location, 'Негізгі залда')) }} · {{ tr('2 гостя', '2 қонақ') }}</span>
+        {% endif %}
+      </div></div>
+      <button type="button" class="primary-button booking-submit button-wide" data-action="book" {% if not suggested_table %}disabled{% endif %}>{{ tr('Продолжить', 'Жалғастыру') }} <span class="ui-icon" aria-hidden="true">arrow_forward</span></button>
+      <p class="form-hint"><span class="ui-icon" aria-hidden="true">schedule</span> {{ tr('Время за столом — 1 час 30 минут.', 'Үстел 1 сағат 30 минутқа брондалады.') }}</p>
+    </section>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="420" viewBox="0 0 780 420" preserveAspectRatio="none" fill="none">
+  <defs>
+    <pattern id="bar-front" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(22)">
+      <path d="M0 0v6" stroke="#536858" stroke-width="1.5"/>
+    </pattern>
+    <g id="pane" stroke="#829784" stroke-width="1">
+      <path d="M0 0h7v60H0z" fill="#304c40"/>
+      <path d="M2.6 0v60M0 30h7"/>
+    </g>
+    <g id="stool" fill="#2a4237" stroke="#6a7f6c">
+      <circle r="7"/><circle r="4.8" stroke-width=".55"/>
+    </g>
+  </defs>
+  <g id="room-shell" stroke-linejoin="round">
+    <path d="M356 373H39V32h705v341H424" stroke="#516b59" stroke-width="6"/>
+    <path d="M356 369H43V36h697v333H424" stroke="#788d77" stroke-width=".9"/>
+    <path d="M79 33h177m42 0h200m42 0h157" stroke="#1e342a" stroke-width="7"/>
+    <g stroke="#718774">
+      <path d="M79 30h177v6H79zm219 0h200v6H298zm242 0h157v6H540z" fill="#314b3e"/>
+      <path d="M79 33h177m42 0h200m42 0h157M138 30v6m59-6v6m170-6v6m67-6v6m159-6v6m52-6v6" stroke-width=".7"/>
+    </g>
+    <path d="M354 369v-37c19 0 35 16 35 37m37 0v-37c-19 0-35 16-35 37" stroke="#617965" stroke-width=".9" stroke-dasharray="3 2"/>
+    <path d="M354 370v-37m72 37v-37" stroke="#8c9c83" stroke-width="1.25"/>
+    <path d="M352 373v21h76v-21" stroke="#566b57" stroke-width=".8" stroke-dasharray="3 3"/>
+  </g>
+  <g id="window-bank">
+    <use href="#pane" x="740" y="74"/><use href="#pane" x="740" y="138"/>
+    <use href="#pane" x="740" y="202"/><use href="#pane" x="740" y="266"/>
+    <path d="M743 76v250" stroke="#abc4ab" stroke-opacity=".65" stroke-width=".7"/>
+  </g>
+  <g id="bar">
+    <path d="M43 275h44c25 0 47 17 47 42s-22 42-47 42H43" fill="#253d31" stroke="#778b73"/>
+    <path d="M44 283h44c20 0 37 14 37 34s-17 34-37 34H44" fill="url(#bar-front)" stroke="#586d58"/>
+    <path d="M44 288h42c18 0 32 12 32 29s-14 29-32 29H44" fill="#294235"/>
+    <use href="#stool" x="112" y="263"/><use href="#stool" x="142" y="280"/><use href="#stool" x="153" y="308"/>
+  </g>
+</svg>

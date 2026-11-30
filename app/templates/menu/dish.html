@@ -1,0 +1,40 @@
+{% extends "shared/shop-layout.html" %}
+{% block title %}{{ tr(dish.name_ru,dish.name_kk) }} · Sera{% endblock %}
+{% block shop %}
+<article class="co-dish">
+  <div class="co-dish-text">
+    <a class="co-back" href="{{ from_menu }}"{% if menu_source %} data-co-back-menu{% endif %}><span aria-hidden="true">←</span> {{ tr('К результатам меню','Мәзір нәтижелеріне') if menu_source else category_name }}</a>
+    <h1>{{ tr(dish.name_ru,dish.name_kk) }}</h1>
+    <div class="co-dish-facts" data-co-slot="facts">
+      {% if dish.weight_g %}<span>{{ dish.weight_g }} {{ tr('г','г') }}</span>{% endif %}
+      {% if dish.vegetarian %}<span>{{ tr('Вегетарианское блюдо','Вегетариандық тағам') }}</span>{% endif %}
+      {% if dish.review_count %}<a href="#reviews">★ {{ '%.1f'|format(dish.rating) }} ({{ dish.review_count }})</a>{% endif %}
+    </div>
+    {% if dish.image_url %}
+    <img class="co-dish-photo" src="{{ dish.image_url }}" alt="{{ tr(dish.name_ru, dish.name_kk) }}" width="900" height="675">
+    {% endif %}
+    <h2 class="co-small-title">{{ tr('Состав','Құрамы') }}</h2><p class="co-composition">{{ tr(dish.description_ru,dish.description_kk) }}</p>
+    <div class="co-actions">
+      <p class="co-dish-price">{{ money(dish.price_tiyn) }}</p>
+      {% if dish.available %}<form method="post" data-command="add"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="dish_id" value="{{ dish.id }}"><button class="co-btn" type="submit">{{ tr('Добавить в корзину','Себетке қосу') }}</button></form>
+      {% else %}<span class="co-stock">{{ tr('Блюдо временно недоступно','Тағам уақытша қолжетімсіз') }}</span>{% endif %}
+    </div>
+    <div class="co-dish-links">
+      {% if signed_in %}<button type="button" class="co-plain co-favorite" data-favorite="{{ dish.id }}" aria-pressed="{{ 'true' if dish.favorite else 'false' }}">{{ tr('В избранном','Таңдаулыда') if dish.favorite else tr('В избранное','Таңдаулыға қосу') }}</button>
+      {% else %}<a class="co-text-link co-favorite" href="{{ login_url }}">{{ tr('Войти для избранного','Таңдаулыға қосу үшін кіру') }}</a>{% endif %}
+      <a class="co-text-link" href="/cart">{{ tr('Перейти в корзину','Себетке өту') }} →</a>
+    </div>
+  </div>
+</article>
+<section class="co-reviews" id="reviews" data-co-slot="reviews" tabindex="-1">
+  <h2>{{ tr('Отзывы гостей','Қонақтардың пікірлері') }} <small>{{ dish.review_count }}</small></h2>
+  {% if dish.reviews %}<ul class="co-review-list">{% for r in dish.reviews %}
+    <li><div><strong aria-label="{{ tr('Оценка','Баға') }}">★ {{ r.rating }} / 5</strong> <time>{{ format_stamp(r.created_at) }}</time></div>{% if r.comment %}<p>{{ r.comment }}</p>{% endif %}</li>
+  {% endfor %}</ul>{% else %}<p>{{ tr('Пока никто не оставил отзыв об этом блюде.', 'Бұл тағам туралы пікір әлі жазылмады.') }}</p>{% endif %}
+  {% if dish.can_review %}<form method="post" class="co-review-form co-form" data-command="review" data-id="{{ dish.id }}"><input type="hidden" name="csrf" value="{{ csrf }}"><h3>{{ tr('Ваш отзыв','Пікіріңіз') }}</h3>
+    <label>{{ tr('Оценка','Баға') }}<select name="rating" required><option value="">{{ tr('Выберите оценку','Бағаны таңдаңыз') }}</option>{% for n in [5,4,3,2,1] %}<option value="{{ n }}">{{ n }} / 5</option>{% endfor %}</select></label>
+    <label>{{ tr('Комментарий','Пікір') }}<textarea name="comment" rows="3" required maxlength="1200"></textarea></label>
+    <button class="co-btn" type="submit">{{ tr('Опубликовать отзыв','Пікірді жариялау') }}</button></form>
+  {% else %}<p class="co-note">{{ tr('После визита с этим блюдом в предзаказе гость может оставить один отзыв.', 'Осы тағамға алдын ала тапсырыс беріп, мейрамханаға келген соң бір пікір қалдыруға болады.') }}</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'shared/base.html' %}
+{% block title %}{{ tr('Регистрация','Тіркелу') if registering else tr('Вход','Кіру') }} · Sera{% endblock %}
+{% block content %}
+  <section class="access-panel">
+    <h1>{{ tr('Регистрация','Тіркелу') if registering else tr('Вход в кабинет','Кабинетке кіру') }}</h1>
+    <p class="access-intro">{{ tr('Сохраните брони и предзаказы в одном месте.', 'Броньдар мен алдын ала тапсырыстарды бір жерде сақтаңыз.') if registering else tr('Здесь ваши брони, предзаказы и избранные блюда.', 'Мұнда броньдарыңыз, тапсырыстарыңыз және таңдаулы тағамдарыңыз жиналады.') }}</p>
+    <form class="access-form" method="post" action="{{ '/register' if registering else '/login' }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="next" value="{{ next }}">
+      {% if errors.form %}<p role="alert" class="field-error">{{ errors.form }}</p>{% endif %}
+      {% if registering %}<label>{{ tr('Как к вам обращаться','Есіміңіз') }}<input name="name" autocomplete="name" required minlength="2" maxlength="80" value="{{ values.name }}" {% if errors.name %}aria-invalid="true" aria-describedby="name-error"{% endif %}></label>{% if errors.name %}<small class="field-error" id="name-error">{{ errors.name }}</small>{% endif %}{% endif %}
+      <label>{{ tr('Электронная почта','Электрондық пошта') }}<input name="email" type="email" autocomplete="email" required maxlength="254" value="{{ values.email }}" {% if errors.email %}aria-invalid="true" aria-describedby="email-error"{% endif %}></label>
+      {% if errors.email %}<small class="field-error" id="email-error">{{ errors.email }}</small>{% endif %}
+      <label>{{ tr('Пароль','Құпиясөз') }}<input type="password" name="password" autocomplete="{{ 'new-password' if registering else 'current-password' }}" required {% if registering %}minlength="8" maxlength="72"{% endif %} {% if errors.password %}aria-invalid="true" aria-describedby="password-error"{% endif %}></label>
+      {% if errors.password %}<small class="field-error" id="password-error">{{ errors.password }}</small>{% endif %}
+      <button class="wine-action" type="submit">{{ tr('Создать аккаунт','Аккаунт ашу') if registering else tr('Войти','Кіру') }} <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="access-switch">{% if registering %}{{ tr('Уже есть аккаунт?', 'Аккаунтыңыз бар ма?') }} <a href="/login?next={{ next_encoded }}">{{ tr('Войти','Кіру') }}</a>{% else %}{{ tr('Впервые здесь?', 'Мұнда алғаш ретсіз бе?') }} <a href="/register?next={{ next_encoded }}">{{ tr('Зарегистрироваться','Тіркелу') }}</a>{% endif %}</p>
+  </section>
+{% endblock %}

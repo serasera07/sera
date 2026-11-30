@@ -1,0 +1,171 @@
+/* Блоки главной: зал и терраса, сезонное меню и контакты. */
+.about-editorial {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.about-editorial > section { min-width: 0; }
+
+.about-editorial h2, .about-visit h2 {
+  font: 600 clamp(1.5rem, 2.6vw, 2.25rem)/1.15 var(--title-font);
+  letter-spacing: -.033em;
+}
+
+.about-rooms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.5vw, 1.5rem);
+  margin-top: 1rem;
+}
+
+.about-room {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about-room-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 2px;
+  background: var(--field);
+}
+
+.about-room h3 {
+  margin-top: .75rem;
+  font: 600 clamp(1.0625rem, 1.62vw, 1.5rem)/1.15 var(--title-font);
+  letter-spacing: -.024em;
+  overflow-wrap: anywhere;
+}
+
+.about-room-details, .about-contacts dt {
+  color: var(--muted);
+  font: 400 clamp(.75rem, 1vw, .875rem)/1.45 var(--ui-font);
+}
+
+.about-room-details { margin-top: .25rem; }
+.about-room-details span + span::before { content: " · "; }
+
+.about-room-link, .about-text-link {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  gap: .375rem;
+  color: var(--pine);
+  font: 500 clamp(.8125rem, 1.05vw, .9375rem)/1.25 var(--ui-font);
+  text-underline-offset: .25em;
+}
+
+.about-room-link { margin-top: auto; }
+.about-room-link::after { position: absolute; inset: 0; content: ""; }
+.about-room-link .ui-icon, .about-text-link .ui-icon { font-size: 1em; }
+.about-room-link:hover, .about-text-link:hover { text-decoration-thickness: 2px; }
+
+.about-editorial :focus-visible, .about-visit :focus-visible { outline-color: var(--pine); }
+.about-room-link:focus-visible { outline: none; }
+.about-room-link:focus-visible::after { outline: 2px solid var(--pine); outline-offset: 3px; }
+
+.about-season {
+  padding-top: clamp(1rem, 2vw, 1.5rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.about-menu {
+  margin: .5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-menu li { border-bottom: 1px solid var(--line); }
+
+.about-menu a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.5rem, .9vw, .75rem);
+  min-height: 3.625rem;
+  padding-block: .5rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.about-menu img {
+  display: block;
+  width: clamp(2.5rem, 3.5vw, 3rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  object-fit: cover;
+  background: var(--field);
+}
+
+.about-dish-name {
+  font: 500 clamp(1rem, 1.3vw, 1.1875rem)/1.24 var(--title-font);
+  overflow-wrap: anywhere;
+}
+
+.about-menu a:hover .about-dish-name {
+  color: var(--pine);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.about-price {
+  font: 400 clamp(.8125rem, 1vw, .9375rem)/1.2 var(--ui-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.about-visit {
+  margin-top: clamp(1rem, 2.2vw, 2rem);
+  padding-block-start: clamp(1rem, 2vw, 1.5rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.about-visit h2 { font-size: clamp(1.375rem, 2.2vw, 1.75rem); }
+
+.about-contacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .875rem 1.5rem;
+  margin: .75rem 0 0;
+}
+
+.about-contacts dd {
+  margin: .25rem 0 0;
+  font: 400 clamp(.9375rem, 1.25vw, 1.125rem)/1.35 var(--reading-font);
+  overflow-wrap: anywhere;
+}
+
+.about-contacts a {
+  color: var(--pine);
+  text-underline-offset: .24em;
+}
+
+.about-hours { white-space: nowrap; }
+
+@media (min-width: 900px) {
+  .about-editorial { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+
+  .about-season {
+    padding: 0 0 0 clamp(1.25rem, 2.7vw, 2.5rem);
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 520px) {
+  .about-room-details { display: grid; gap: .125rem; }
+  .about-room-details span + span::before { content: none; }
+  .about-contacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-contacts > :last-child { grid-column: 1 / -1; }
+}
+
+@media (forced-colors: active) {
+  .about-room-link:focus-visible::after { outline-color: Highlight; }
+}

@@ -1,0 +1,27 @@
+{% extends "shared/shop-layout.html" %}
+{% from "shared/shop-parts.html" import crumb, empty with context %}
+{% block title %}{{ tr('Предзаказы','Алдын ала тапсырыстар') }} · Sera{% endblock %}
+{% block shop %}
+{{ crumb('/account','В личный кабинет','Жеке кабинетке') }}
+<header class="co-head"><h1>{{ tr('Мои предзаказы','Алдын ала тапсырыстарым') }}</h1></header>
+{% if orders %}
+<div class="co-order-list">
+  {% for o in orders %}
+  <article class="co-order" id="order-{{ o.id }}">
+    {% if created == o.id|string %}<p class="co-success" role="status">{{ tr('Предзаказ оформлен. Ждём вас за столом!','Алдын ала тапсырыс қабылданды. Сізді күтеміз!') }}</p>{% endif %}
+    <header><div><span class="co-meta">{{ format_stamp(o.created_at) }}</span><h2>{{ tr('Предзаказ','Алдын ала тапсырыс') }} № {{ o.id }}</h2></div><span class="co-state">{{ tr('Отменён','Күші жойылды') if o.status == 'cancelled' else tr('Подтверждён','Расталды') }}</span></header>
+    {% if o.reservation_id|string in visit_labels %}<p>{{ visit_labels[o.reservation_id|string] }}</p>{% endif %}
+    <ul>{% for i in o['items'] %}<li><span>{{ tr(i.name_ru,i.name_kk) }} <small>× {{ i.quantity }}</small></span><strong>{{ money(i.line_total_tiyn) }}</strong></li>{% endfor %}</ul>
+    <dl class="co-totals">
+      {% if o.discount_tiyn %}<div><dt>{{ tr('Скидка','Жеңілдік') }} · {{ o.promo_code }}</dt><dd>−{{ money(o.discount_tiyn) }}</dd></div>{% endif %}
+      <div><dt>{{ tr('Итого','Барлығы') }}</dt><dd>{{ money(o.total_tiyn) }}</dd></div>
+    </dl>
+    <p class="co-note co-payment">{{ tr('Оплата в ресторане во время визита.', 'Төлем мейрамханада, келген кезде жасалады.') }}</p>
+    <a class="co-text-link" href="/#reservation/{{ o.reservation_id }}">{{ tr('Открыть бронь','Броньды ашу') }} →</a>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+{{ empty(tr('У вас пока нет предзаказов','Әзірге алдын ала тапсырыстарыңыз жоқ'),tr('Выберите блюда, откройте корзину и укажите, к какой брони их приготовить.', 'Тағамдарды таңдап, себетке өтіп, оларды қай броньға дайындау керегін көрсетіңіз.'), '/menu',tr('Выбрать блюда','Тағам таңдау')) }}
+{% endif %}
+{% endblock %}

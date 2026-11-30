@@ -1,0 +1,62 @@
+{% extends "shared/shop-layout.html" %}
+{% from "shared/shop-parts.html" import empty with context %}
+{% block title %}{{ tr('Корзина','Себет') }} · Sera{% endblock %}
+{% block shop %}
+<header class="co-head"><h1>{{ tr('Корзина','Себет') }}</h1></header>
+{% set empty_cart %}{{ empty(tr('Корзина пока пуста','Себет әзірге бос'),tr('Выберите в меню блюда, которые приготовить к вашему визиту.', 'Мәзірден келер күніңізге дайындайтын тағамдарды таңдаңыз.'),'/menu',tr('Выбрать блюда','Тағам таңдау')) }}{% endset %}
+<div data-co-slot="cart" tabindex="-1">
+{% if cart['items'] %}
+<div class="co-cart-layout">
+  <div class="co-cart-products">
+    {% for item in cart['items'] %}
+    <article class="co-cart-row" data-co-persist="cart-{{ item.dish_id }}" data-line-id="{{ item.dish_id }}" data-available="{{ 'true' if item.dish.available else 'false' }}">
+      <div><h2><a href="/menu/{{ item.dish_id }}">{{ tr(item.dish.name_ru,item.dish.name_kk) }}</a></h2>
+        <p class="co-note"><span data-unit-price>{{ money(item.dish.price_tiyn) }}</span> {{ tr('за порцию','/ порция') }}</p>
+        {% if not item.dish.available %}<p class="co-error">{{ tr('Блюдо в стоп-листе. Удалите его, чтобы оформить предзаказ.', 'Бұл тағам уақытша жоқ. Тапсырыс беру үшін оны себеттен алып тастаңыз.') }}</p>{% endif %}
+      </div>
+      <strong class="co-price" data-line-total>{{ money(item.line_total_tiyn) }}</strong>
+      <form method="post" class="co-qty" data-command="quantity" data-id="{{ item.dish_id }}"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <label>{{ tr('Порции','Порция саны') }}<input name="quantity" type="number" min="1" max="99" step="1" required value="{{ item.quantity }}"></label>
+        <button class="co-outline" type="submit">{{ tr('Обновить','Жаңарту') }}</button>
+        <button class="co-plain" type="button" data-remove-item="{{ item.dish_id }}">{{ tr('Убрать','Алып тастау') }}</button>
+      </form>
+    </article>
+    {% endfor %}
+    <a class="co-text-link" data-co-continue data-co-persist="continue" href="/menu">← {{ tr('Продолжить выбор блюд','Тағам таңдауды жалғастыру') }}</a>
+  </div>
+  <aside class="co-bill">
+    <h2>{{ tr('Ваш предзаказ','Алдын ала тапсырысыңыз') }}</h2>
+    <form method="post" class="co-coupon" data-command="quote"><input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>{{ tr('Промокод','Промокод') }}<input name="promo_code" maxlength="32" autocapitalize="characters" autocomplete="off" value=""></label>
+      <button class="co-outline" type="submit">{{ tr('Применить','Қолдану') }}</button>
+    </form>
+    <dl class="co-totals" data-cart-subtotal="{{ cart.subtotal_tiyn }}">
+      <div><dt>{{ tr('Стоимость блюд','Тағамдардың құны') }}</dt><dd data-subtotal>{{ money(cart.subtotal_tiyn) }}</dd></div>
+      <div><dt>{{ tr('Скидка','Жеңілдік') }}</dt><dd data-discount>{{ money(0) }}</dd></div>
+      <div><dt>{{ tr('Итого','Барлығы') }}</dt><dd data-total>{{ money(cart.subtotal_tiyn) }}</dd></div>
+    </dl>
+    <p class="co-note co-payment">{{ tr('Оплата в ресторане во время визита.', 'Төлем мейрамханада, келген кезде жасалады.') }}</p>
+    {% if not signed_in %}
+      <p>{{ tr('Войдите, чтобы выбрать свою бронь. Блюда сохранятся в корзине.', 'Броніңізді таңдау үшін кіріңіз. Тағамдар себетте сақталады.') }}</p>
+      <a href="{{ login_url }}" class="co-btn">{{ tr('Войти','Кіру') }}</a><a href="{{ register_url }}" class="co-text-link">{{ tr('Создать аккаунт','Тіркелу') }}</a>
+    {% elif visits %}
+      <form method="post" class="co-form" data-command="checkout"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <label>{{ tr('К какой брони готовить','Қай броньға дайындау керек') }}
+          <select name="reservation_id" required><option value="">{{ tr('Выберите бронь','Броньды таңдаңыз') }}</option>
+          {% for v in visits %}<option value="{{ v.id }}" {% if selected_visit == v.id|string %}selected{% endif %}>{{ v.date.strftime('%d.%m.%Y') }} · {{ v.time }} · {{ tr('стол','үстел') }} {{ v.table_id }}</option>{% endfor %}
+          </select>
+        </label>
+        <button class="co-btn" type="submit">{{ tr('Оформить предзаказ','Алдын ала тапсырыс беру') }}</button>
+      </form>
+    {% else %}
+      <p>{{ tr('Для предзаказа нужна предстоящая бронь без другого заказа.', 'Алдын ала тапсырыс беру үшін басқа тапсырыс тіркелмеген алдағы бронь қажет.') }}</p>
+      <a class="co-btn" href="/#booking">{{ tr('Забронировать столик','Үстелге бронь жасау') }}</a>
+    {% endif %}
+  </aside>
+</div>
+{% else %}
+  {{ empty_cart }}
+{% endif %}
+</div>
+{% if cart['items'] %}<template data-co-empty-cart>{{ empty_cart }}</template>{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <path id="leaf" d="M24 24c-4-7-4.2-14-1-19 5.2 5.3 6.2 12.2 1 19Z"/>
+  </defs>
+  <circle cx="24" cy="24" r="15" fill="#293f32" stroke="#6e8065"/>
+  <g fill="#46654c" stroke="#73896c" stroke-width=".7" stroke-linejoin="round">
+    <use href="#leaf"/><use href="#leaf" transform="rotate(56 24 24)"/>
+    <use href="#leaf" transform="rotate(108 24 24)"/><use href="#leaf" transform="rotate(171 24 24)"/>
+    <use href="#leaf" transform="rotate(232 24 24)"/><use href="#leaf" transform="rotate(296 24 24)"/>
+  </g>
+  <circle cx="24" cy="24" r="2" fill="#899875"/>
+</svg>

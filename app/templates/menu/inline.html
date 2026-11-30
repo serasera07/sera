@@ -1,0 +1,15 @@
+<section id="menu-view" class="commerce commerce-inline" aria-labelledby="menu-title" data-co-inline hidden>
+  <div class="co-sheet" data-co-page="/menu">
+    <header class="co-head co-menu-head">
+      <h1 id="menu-title" tabindex="-1">{{ tr('Меню сезона', 'Маусым мәзірі') }}</h1>
+    </header>
+    <p class="co-note" data-co-loading role="status" hidden>{{ tr('Загружаем меню…', 'Мәзір жүктелуде…') }}</p>
+    <div data-co-load-error hidden>
+      <p class="co-status co-error" role="alert">{{ tr('Не удалось загрузить меню.', 'Мәзірді жүктеу мүмкін болмады.') }}</p>
+      <button class="co-outline" type="button" data-co-retry>{{ tr('Повторить', 'Қайталау') }}</button>
+      <a class="co-text-link" href="/menu">{{ tr('Открыть меню отдельной страницей', 'Мәзірді бөлек бетте ашу') }}</a>
+    </div>
+  </div>
+  <p class="visually-hidden" role="status" data-co-announcement></p>
+  <div class="co-toast" role="status" aria-live="polite" hidden></div>
+</section>

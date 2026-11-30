@@ -1,0 +1,401 @@
+/* Интерактивная схема посадки и состояния столиков. */
+.floor-plan {
+    container-type: inline-size;
+}
+
+.floor-plan-canvas {
+    --floor-label: #a1b5a8;
+    position: relative;
+    isolation: isolate;
+    height: clamp(362px, 51cqi, 460px);
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #2b473e;
+    border-radius: 14px;
+    background-color: #172d26;
+    background-image:
+        radial-gradient(ellipse at 69% 28%, #5b776533, transparent 72%),
+        linear-gradient(#8aaa950b 1px, transparent 1px),
+        linear-gradient(90deg, #8aaa950b 1px, transparent 1px);
+    background-position: center;
+    background-size: auto, 24px 24px, 24px 24px;
+}
+
+.floor-plan-architecture {
+    position: absolute;
+    inset: 0;
+    color: var(--floor-label);
+    background: url("/assets/floor-hall.svg") center / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+.floor-plan-architecture span {
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
+}
+
+.floor-plan-canvas--terrace .floor-plan-architecture {
+    background-image: url("/assets/floor-terrace.svg");
+}
+
+.floor-plan-bar, .floor-plan-trellis, .floor-plan-entrance, .floor-plan-windows {
+    position: absolute;
+    text-align: center;
+    transform: translate(-50%, -50%);
+}
+
+.floor-plan-bar { top: 75.5%; left: 10.8%; }
+.floor-plan-trellis { top: 12.1%; left: 50%; }
+.floor-plan-trellis span { padding: 2px 6px; border-radius: 2px; background: #294235; }
+.floor-plan-entrance { top: 91.1%; left: 50%; }
+.floor-plan-windows { top: 49%; left: 97%; writing-mode: vertical-rl; }
+.floor-plan-canvas--terrace .floor-plan-entrance { top: 94.5%; }
+
+.floor-plan-plant {
+    position: absolute;
+    width: clamp(23px, 5.2cqi, 44px);
+    aspect-ratio: 1;
+    background: url("/assets/floor-plant.svg") center / contain no-repeat;
+}
+
+.floor-plan-plant--northwest { top: 10%; left: 7%; }
+.floor-plan-plant--southwest { bottom: 14%; left: 19%; width: clamp(16px, 3.5cqi, 30px); transform: rotate(23deg); }
+.floor-plan-plant--northeast { top: 11%; right: 7%; transform: rotate(41deg); }
+.floor-plan-plant--west { top: 46%; left: 7.5%; transform: rotate(62deg); }
+.floor-plan-plant--east { top: 32%; right: 7.5%; transform: rotate(-19deg); }
+.floor-plan-plant--southeast { bottom: 15%; right: 7.5%; transform: rotate(54deg); }
+
+.floor-plan-canvas--terrace {
+    background-image:
+        radial-gradient(ellipse at 45% 33%, #54706228, transparent 73%),
+        repeating-linear-gradient(110deg, transparent 0 11px, #91ad9514 12px 13px, transparent 14px 16px);
+    background-size: auto;
+}
+
+.floor-plan-table {
+    --table-fill: #365849;
+    --table-line: #608571;
+    --table-text: #edf6ed;
+    --table-meta: #cfdecf;
+    --chair-fill: #2b473b;
+    --chair-line: #638675;
+    --chair-width: clamp(11px, 2.3cqi, 19px);
+    --chair-size: clamp(10px, 2.1cqi, 16px);
+    --chair-offset: clamp(6px, 1.2cqi, 10px);
+    position: absolute;
+    z-index: 1;
+    top: var(--table-y);
+    left: var(--table-x);
+    width: clamp(58px, 12.4cqi, 104px);
+    height: clamp(44px, 6.8cqi, 56px);
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    color: var(--table-text);
+    cursor: pointer;
+    font: inherit;
+    transform: translate(-50%, -50%);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.floor-plan-table[data-capacity="8"] { width: clamp(67px, 14.7cqi, 124px); }
+
+.floor-plan-table--round {
+    width: clamp(46px, 8cqi, 66px);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.floor-plan-tabletop {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 3px;
+    border: 1px solid var(--table-line);
+    border-radius: inherit;
+    background: var(--table-fill);
+    box-shadow: inset 0 0 0 3px #152c222e, 0 2px 5px #10201780;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.floor-plan-table-number {
+    font-size: clamp(0.875rem, 2.1cqi, 1.1rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.floor-plan-table-seats {
+    color: var(--table-meta);
+    font-size: clamp(0.625rem, 1.65cqi, 0.6875rem);
+    font-weight: 550;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.floor-plan-chair {
+    position: absolute;
+    display: block;
+    width: var(--chair-width);
+    height: var(--chair-size);
+    border: 1px solid var(--chair-line);
+    border-radius: 6px 6px 3px 3px;
+    background: var(--chair-fill);
+    box-shadow: inset 0 2px 0 var(--chair-line);
+    pointer-events: none;
+}
+
+.floor-plan-chair:is(.floor-plan-chair--top-left, .floor-plan-chair--top-center, .floor-plan-chair--top-right) {
+    top: calc(-1 * var(--chair-offset));
+}
+
+.floor-plan-chair:is(.floor-plan-chair--bottom-left, .floor-plan-chair--bottom-center, .floor-plan-chair--bottom-right) {
+    bottom: calc(-1 * var(--chair-offset));
+    border-radius: 3px 3px 6px 6px;
+    box-shadow: inset 0 -2px 0 var(--chair-line);
+}
+
+.floor-plan-chair:is(.floor-plan-chair--top-left, .floor-plan-chair--bottom-left) { left: 22%; }
+.floor-plan-chair:is(.floor-plan-chair--top-right, .floor-plan-chair--bottom-right) { left: 78%; }
+.floor-plan-chair:is(.floor-plan-chair--top-center, .floor-plan-chair--bottom-center) { left: 50%; }
+
+.floor-plan-chair:not(.floor-plan-chair--left, .floor-plan-chair--right) { transform: translateX(-50%); }
+
+.floor-plan-chair:is(.floor-plan-chair--left, .floor-plan-chair--right) {
+    top: 50%;
+    width: var(--chair-size);
+    height: var(--chair-width);
+    transform: translateY(-50%);
+}
+
+.floor-plan-chair--left {
+    left: calc(-1 * var(--chair-offset));
+    border-radius: 6px 3px 3px 6px;
+    box-shadow: inset 2px 0 0 var(--chair-line);
+}
+
+.floor-plan-chair--right {
+    right: calc(-1 * var(--chair-offset));
+    border-radius: 3px 6px 6px 3px;
+    box-shadow: inset -2px 0 0 var(--chair-line);
+}
+
+.floor-plan-table--reserved {
+    --table-fill: #493e39;
+    --table-line: #846256;
+    --table-text: #f8ded4;
+    --table-meta: #ddbeb2;
+    --chair-fill: #443933;
+    --chair-line: #805e51;
+}
+
+.floor-plan-table--unavailable {
+    --table-fill: #273e35;
+    --table-line: #4a6258;
+    --table-text: #a8beb2;
+    --table-meta: #a8beb2;
+    --chair-fill: #2a4037;
+    --chair-line: #526b5f;
+}
+
+.floor-plan-table--unavailable .floor-plan-tabletop {
+    background-image: repeating-linear-gradient(-45deg, transparent 0 4px, #66806f20 4px 5px);
+}
+
+.floor-plan-table--reserved .floor-plan-tabletop {
+    border-style: dashed;
+}
+
+.floor-plan-table[aria-pressed="true"] .floor-plan-tabletop {
+    border-style: solid;
+}
+
+.floor-plan-table:disabled { cursor: default; }
+
+.floor-plan-table:enabled:not([aria-pressed="true"]):hover { --table-line: #a6c0ac; }
+
+.floor-plan-table:focus-visible {
+    z-index: 3;
+    outline: 2px solid #f4db9e;
+    outline-offset: 4px;
+}
+
+.floor-plan-table[aria-pressed="true"] {
+    --table-fill: #e7bf7e;
+    --table-line: #f4d9a6;
+    --table-text: #203429;
+    --table-meta: #344234;
+    --chair-fill: #735b38;
+    --chair-line: #c29b5f;
+    z-index: 2;
+}
+
+.floor-plan-table[aria-pressed="true"] .floor-plan-tabletop {
+    box-shadow: inset 0 0 0 3px #805e3429, 0 0 0 5px #e7bf7e21, 0 2px 14px #0d251e80;
+}
+
+.floor-plan-table-check { display: none; }
+
+.floor-plan-table[aria-pressed="true"] .floor-plan-table-check {
+    position: absolute;
+    z-index: 2;
+    top: -4px;
+    right: -4px;
+    display: grid;
+    width: 17px;
+    height: 17px;
+    place-items: center;
+    border: 1px solid #f2d8a6;
+    border-radius: 50%;
+    background: #24362a;
+    color: #fbdda8;
+}
+
+.floor-plan-table-check::before {
+    width: 6px;
+    height: 3px;
+    border-bottom: 1.5px solid;
+    border-left: 1.5px solid;
+    transform: translateY(-1px) rotate(-45deg);
+    content: "";
+}
+
+@container (max-width: 500px) {
+    .floor-plan-canvas { height: clamp(310px, 95cqi, 354px); }
+
+    .floor-plan-architecture span { font-size: 0.5625rem; letter-spacing: 0.035em; }
+    .floor-plan-windows { top: 68%; left: 96.5%; }
+    .floor-plan-plant--southwest { left: 23%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floor-plan-tabletop { transition: none; }
+}
+
+#guest-view {
+    --plan-ink: #493e34;
+    --plan-paper: #faf4eb;
+    --plan-reserved: #c7bdb1;
+    --plan-selected: #681c30;
+}
+
+#guest-floor .floor-plan-canvas {
+    height: auto;
+    aspect-ratio: 1.85;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: url("/assets/guest-floor-main.svg") center / 100% 100% no-repeat;
+}
+
+#guest-floor .floor-plan-canvas--terrace { background-image: url("/assets/guest-floor-terrace.svg"); }
+.floor-plan--paper .paper-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.floor-plan--paper .floor-plan-table {
+    --top-ink: var(--plan-ink);
+    --top-fill: var(--plan-paper);
+    --seat-fill: #f5ede1;
+    width: max(44px, 12.8cqi);
+    height: max(44px, 11.3cqi);
+    display: grid;
+    place-items: center;
+    aspect-ratio: auto;
+    border-radius: 10%;
+    color: #31271f;
+    box-shadow: none;
+}
+
+.floor-plan--paper .floor-plan-table[data-capacity="6"] { width: max(55px, 15.7cqi); }
+.floor-plan--paper .floor-plan-table[data-capacity="8"] { width: max(62px, 17.7cqi); }
+
+.floor-plan--paper .paper-furniture {
+    position: absolute;
+    width: clamp(65px, 18.6cqi, 154px);
+    height: auto;
+    max-width: none;
+    overflow: visible;
+    pointer-events: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.paper-chair {
+    fill: var(--seat-fill);
+    stroke: var(--plan-ink);
+    stroke-width: 1.45;
+}
+
+.paper-chair-detail {
+    fill: none;
+    stroke-width: .95;
+}
+
+.paper-tabletop {
+    fill: var(--top-fill);
+    stroke: var(--top-ink);
+    stroke-width: 1.65;
+}
+
+.paper-table-hatching { display: none; }
+.floor-plan--paper .floor-plan-table--reserved { --top-fill: var(--plan-reserved); --seat-fill: #d8cec1; }
+.floor-plan--paper .floor-plan-table--unavailable { --top-fill: #f2ebe1; --top-ink: #998b7c; --seat-fill: #eae2d5; }
+.floor-plan--paper .floor-plan-table--unavailable .paper-chair { stroke: #928575; }
+.floor-plan--paper .floor-plan-table--unavailable .paper-table-hatching { display: block; fill: url(#guest-table-hatch); opacity: .6; }
+.floor-plan--paper .floor-plan-table--unavailable .floor-plan-table-number { color: #625447; }
+
+.floor-plan--paper .floor-plan-table[aria-pressed="true"] {
+    --top-fill: var(--plan-selected);
+    --top-ink: #471124;
+    color: #fff8ec;
+}
+
+.floor-plan--paper .floor-plan-table[aria-pressed="true"] .paper-tabletop { stroke-width: 2.6; }
+.floor-plan--paper .floor-plan-table:enabled:not([aria-pressed="true"]):hover { --top-fill: #e9dbcb; --top-ink: #642d38; }
+.floor-plan--paper .floor-plan-table:focus-visible { outline: 2px solid var(--plan-selected); outline-offset: 1px; }
+
+.floor-plan--paper .floor-plan-table-number {
+    position: relative;
+    color: inherit;
+    font: 400 clamp(13px, 3.45cqi, 28px) / 1 var(--title-font);
+    font-variant-numeric: lining-nums tabular-nums;
+    pointer-events: none;
+}
+
+#guest-view .floor-legend .status-dot {
+    display: inline-block;
+    width: 24px;
+    height: 14px;
+    flex: none;
+    border: 1px solid var(--plan-ink);
+    border-radius: 3px;
+}
+
+#guest-view .status-dot-free { background: var(--plan-paper); }
+#guest-view .status-dot-reserved { background: var(--plan-reserved); border-color: #85786b; }
+#guest-view .status-dot-selected { background: var(--plan-selected); border-color: var(--plan-selected); }
+#guest-view .status-dot-unavailable {
+    background: repeating-linear-gradient(-45deg, #f2ebe1 0 3px, #c2b6a6 3px 4px);
+    border-color: #998b7c;
+}
+
+@container (max-width: 400px) {
+    #guest-floor .floor-plan-canvas { aspect-ratio: 1.48; }
+}
+
+@container (max-width: 310px) {
+    #guest-floor .floor-plan-canvas { aspect-ratio: 1.35; }
+}
+
+@media (forced-colors: active) {
+    .floor-plan--paper .paper-tabletop { fill: Canvas; stroke: CanvasText; }
+    .floor-plan--paper .paper-chair { fill: Canvas; stroke: CanvasText; }
+    .floor-plan--paper .floor-plan-table[aria-pressed="true"] .paper-tabletop { fill: Highlight; }
+    .floor-plan--paper .floor-plan-table[aria-pressed="true"] .floor-plan-table-number { color: HighlightText; }
+}

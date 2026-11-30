@@ -1,0 +1,46 @@
+{% extends "shared/shop-layout.html" %}
+{% from "shared/shop-parts.html" import dish_entry, empty, paging with context %}
+{% block title %}{{ tr('Меню', 'Мәзір') }} · Sera{% endblock %}
+{% block shop %}
+<header class="co-head co-menu-head">
+  <h1>{{ tr('Меню сезона', 'Маусым мәзірі') }}</h1>
+  <div class="co-menu-intro"><p>{{ tr('Выберите блюда к своему столику.', 'Дастарқаныңызға тағам таңдаңыз.') }}</p>
+    <a class="co-text-link" href="/cart">{{ tr('Корзина','Себет') }} <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+<nav aria-label="{{ tr('Категории меню','Мәзір санаттары') }}" class="co-cats" data-co-slot="categories">
+  <a href="{{ category_url(none) }}" {% if not filters.category_id %}aria-current="page"{% endif %}>{{ tr('Всё меню', 'Барлық мәзір') }}</a>
+  {% for c in categories %}<a href="{{ category_url(c.id) }}" {% if c.id == filters.category_id %}aria-current="page"{% endif %}>{{ tr(c.name_ru,c.name_kk) }}</a>{% endfor %}
+</nav>
+<details class="co-filter" data-co-slot="filter" {% if advanced or filters.name or filters.order != 'name-asc' %}open{% endif %}>
+  <summary><span class="co-search-glyph" aria-hidden="true"></span>{{ tr('Поиск и фильтры','Іздеу және сүзгілер') }}</summary>
+  <form action="/menu" method="get">
+  {% if filters.category_id %}<input type="hidden" name="category_id" value="{{ filters.category_id }}">{% endif %}
+  <div class="co-searchbar">
+    <label class="co-search">{{ tr('Название блюда','Тағам атауы') }}<input name="name" type="search" value="{{ filters.name }}" maxlength="120" placeholder="{{ tr('Например, свёкла', 'Мысалы, қызылша') }}"></label>
+    <label>{{ tr('Сортировка','Сұрыптау') }}
+      <select name="order">
+        {% for key,ru,kk in sort_options %}<option value="{{ key }}" {% if filters.order == key %}selected{% endif %}>{{ tr(ru,kk) }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+    <div class="co-refine">
+      <label>{{ tr('От, ₸','Бастап, ₸') }}<input type="number" name="min_price" min="0" step="0.01" value="{{ filters.min_price }}"></label>
+      <label>{{ tr('До, ₸','Дейін, ₸') }}<input type="number" name="max_price" min="0" step="0.01" value="{{ filters.max_price }}"></label>
+      <label class="co-check"><input type="checkbox" name="available" value="1" {% if filters.available %}checked{% endif %}>{{ tr('Только в наличии','Тек бар тағамдар') }}</label>
+      <label class="co-check"><input type="checkbox" name="vegetarian" value="1" {% if filters.vegetarian %}checked{% endif %}>{{ tr('Вегетарианское','Вегетариандық') }}</label>
+    </div>
+    <button class="co-btn" type="submit">{{ tr('Показать блюда','Тағамдарды көрсету') }}</button>
+  </form>
+</details>
+<div class="co-results-area" data-co-slot="results" tabindex="-1" role="region" aria-label="{{ tr('Результаты поиска блюд','Тағам іздеу нәтижелері') }}">
+{% if filter_error %}<p class="co-status co-error" role="alert">{{ filter_error }}</p>{% endif %}
+{% if data.total %}
+  <div class="co-results"><p data-co-result-count>{{ tr('Найдено блюд','Табылған тағамдар') }} · {{ data.total }}</p>{% if has_filters %}<a data-co-reset href="/menu">{{ tr('Сбросить фильтры','Сүзгілерді тазарту') }}</a>{% endif %}</div>
+  <div class="co-menu-list">{% for dish in data['items'] %}{{ dish_entry(dish) }}{% endfor %}</div>
+  {{ paging(data) }}
+{% else %}
+  <div data-co-reset>{{ empty(tr('Блюд не найдено','Тағамдар табылмады'),tr('Попробуйте другое название или измените фильтры.','Басқа атауды енгізіңіз немесе сүзгілерді өзгертіңіз.'),'/menu',tr('Показать всё меню','Барлық мәзірді көрсету')) }}</div>
+{% endif %}
+</div>
+{% endblock %}

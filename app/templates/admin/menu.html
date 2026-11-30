@@ -1,0 +1,119 @@
+{% extends "shared/shop-layout.html" %}
+{% from "shared/shop-parts.html" import crumb, paging with context %}
+{% block head %}{{ super() }}<link rel="stylesheet" href="/static/css/admin/menu.css">{% endblock %}
+{% block title %}{{ tr('Меню и промокоды','Мәзір және промокодтар') }} · Sera{% endblock %}
+{% macro form_token() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+{% macro add_summary(ru, kk) %}
+<summary><span class="co-admin-add-mark" aria-hidden="true">+</span>{{ tr(ru,kk) }}</summary>
+{% endmacro %}
+{% macro category_form(c) %}
+<form method="post" class="co-form co-admin-form" data-command="admin-category"{% if c %} data-id="{{ c.id }}"{% endif %}>
+  {{ form_token() }}
+  <div class="co-fields"><label>{{ tr('Название на русском','Орысша атауы') }}<input name="name_ru" required maxlength="80" value="{{ c.name_ru if c else '' }}"></label>
+  <label>{{ tr('Название на казахском','Қазақша атауы') }}<input name="name_kk" required maxlength="80" value="{{ c.name_kk if c else '' }}"></label></div>
+  <button class="co-btn" type="submit">{{ tr('Сохранить категорию','Санатты сақтау') }}</button>
+</form>
+{% endmacro %}
+{% macro dish_form(d) %}
+<form method="post" class="co-form co-admin-form" data-command="admin-dish"{% if d %} data-id="{{ d.id }}"{% endif %}>
+  {{ form_token() }}
+  <div class="co-fields">
+    <label>{{ tr('Название на русском','Орысша атауы') }}<input name="name_ru" required maxlength="120" value="{{ d.name_ru if d else '' }}"></label>
+    <label>{{ tr('Название на казахском','Қазақша атауы') }}<input name="name_kk" required maxlength="120" value="{{ d.name_kk if d else '' }}"></label>
+    <label>{{ tr('Состав на русском','Орысша құрамы') }}<textarea name="description_ru" required maxlength="1500" rows="3">{{ d.description_ru if d else '' }}</textarea></label>
+    <label>{{ tr('Состав на казахском','Қазақша құрамы') }}<textarea name="description_kk" required maxlength="1500" rows="3">{{ d.description_kk if d else '' }}</textarea></label>
+    <label>{{ tr('Категория','Санат') }}<select name="category_id" required>
+      {% for c in categories %}<option value="{{ c.id }}" {% if d and c.id == d.category_id %}selected{% endif %}>{{ tr(c.name_ru,c.name_kk) }}</option>{% endfor %}
+    </select></label>
+    <label>{{ tr('Цена, ₸','Бағасы, ₸') }}<input name="price" type="number" min="0.01" max="1000000" step="0.01" required value="{{ price_input(d.price_tiyn) if d else '' }}"></label>
+    <label>{{ tr('Вес порции, г','Порция салмағы, г') }}<input name="weight_g" type="number" min="1" max="10000" required value="{{ d.weight_g if d else '' }}"></label>
+  </div>
+  <div class="co-checks"><label class="co-check"><input type="checkbox" name="available" {% if not d or d.available %}checked{% endif %}>{{ tr('В наличии','Қазір бар') }}</label>
+    <label class="co-check"><input type="checkbox" name="vegetarian" {% if d and d.vegetarian %}checked{% endif %}>{{ tr('Вегетарианское','Вегетариандық') }}</label></div>
+  <button class="co-btn" type="submit">{{ tr('Сохранить блюдо','Тағамды сақтау') }}</button>
+</form>
+{% endmacro %}
+{% macro dish_media(d) %}
+{% set name = tr(d.name_ru,d.name_kk) %}
+<section class="co-dish-media" aria-labelledby="dish-photo-{{ d.id }}">
+  <h3 id="dish-photo-{{ d.id }}" data-co-photo-heading tabindex="-1">{{ tr('Фото блюда','Тағам суреті') }}</h3>
+  <div class="co-photo-layout">
+    <div class="co-photo-current" data-co-photo-current>
+      {% if d.image_url %}
+      <a class="co-photo-view" href="{{ d.image_url }}" target="_blank" rel="noopener" aria-label="{{ tr('Открыть фото целиком в новой вкладке','Суретті толықтай жаңа қойындыда ашу') }} · {{ name }}">
+        <img src="{{ d.image_url }}" alt="{{ name }}" width="320" height="240" loading="lazy" decoding="async">
+        <span>{{ tr('Открыть фото целиком','Суретті толықтай ашу') }}</span>
+      </a>
+      {% else %}
+      <p>{{ tr('У блюда пока нет фото.','Тағамның суреті әзірге жоқ.') }}</p>
+      {% endif %}
+    </div>
+    <form method="post" class="co-upload" data-command="admin-photo" data-id="{{ d.id }}">
+      {{ form_token() }}
+      <label for="dish-photo-file-{{ d.id }}">{{ tr('Файл изображения','Кескін файлы') }}</label>
+      <input id="dish-photo-file-{{ d.id }}" name="file" type="file" required accept="image/jpeg,image/png,image/webp" aria-describedby="dish-photo-hint-{{ d.id }}">
+      <small id="dish-photo-hint-{{ d.id }}">JPEG, PNG, WebP · {{ tr('до 5 МБ и 4096 × 4096 пикселей','5 МБ және 4096 × 4096 пиксельге дейін') }}</small>
+      <div class="co-upload-preview" data-co-photo-preview hidden>
+        <span>{{ tr('Фото к загрузке','Жүктелетін сурет') }}</span>
+        <img width="128" height="96" alt="">
+      </div>
+      <button class="co-outline" type="submit">{{ tr('Заменить фото','Суретті ауыстыру') if d.image_url else tr('Загрузить фото','Суретті жүктеу') }}</button>
+    </form>
+  </div>
+</section>
+{% endmacro %}
+{% macro promo_form(p) %}
+<form method="post" class="co-form co-admin-form" data-command="admin-promo"{% if p %} data-id="{{ p.id }}"{% endif %}>
+  {{ form_token() }}
+  <div class="co-fields">
+    <label>{{ tr('Промокод','Промокод') }}<input name="code" required minlength="2" maxlength="32" pattern="[A-Za-z0-9_\-]{2,32}" placeholder="ATELIER10" value="{{ p.code if p else '' }}"></label>
+    <label>{{ tr('Скидка, %','Жеңілдік, %') }}<input name="percent" required type="number" min="1" max="100" value="{{ p.percent if p else '' }}"></label>
+    <label>{{ tr('Начало действия','Басталу күні') }}<input name="starts_on" type="date" required value="{{ p.starts_on if p else '' }}"></label>
+    <label>{{ tr('Последний день действия','Соңғы күні') }}<input name="ends_on" type="date" required value="{{ p.ends_on if p else '' }}"></label>
+  </div>
+  <label class="co-check"><input name="active" type="checkbox" {% if not p or p.active %}checked{% endif %}>{{ tr('Действует','Белсенді') }}</label>
+  <button class="co-btn" type="submit">{{ tr('Сохранить промокод','Промокодты сақтау') }}</button>
+</form>
+{% endmacro %}
+{% block shop %}
+{{ crumb('/#admin','Журнал бронирований','Брондау журналы') }}
+<header class="co-head"><h1>{{ tr('Меню и промокоды','Мәзір және промокодтар') }}</h1></header>
+<nav class="co-cats" data-co-slot="categories" aria-label="{{ tr('Раздел управления','Басқару бөлімі') }}">
+{% for key,ru,kk in [('dishes','Блюда','Тағамдар'),('categories','Категории','Санаттар'),('promos','Промокоды','Промокодтар')] %}
+  <a href="/admin/menu?tab={{ key }}" {% if tab == key %}aria-current="page"{% endif %}>{{ tr(ru,kk) }}</a>
+{% endfor %}
+</nav>
+<div data-co-slot="admin" data-co-tab="{{ tab }}" tabindex="-1">
+{% if tab == 'dishes' %}
+  {% if categories %}
+  <details class="co-new" data-co-persist="new">{{ add_summary('Добавить блюдо','Тағам қосу') }}{{ dish_form(none) }}</details>
+  {% else %}<p class="co-note"><a href="/admin/menu?tab=categories">{{ tr('Сначала создайте категорию для блюд.','Алдымен тағамдарға арналған санат құрыңыз.') }}</a></p>{% endif %}
+  <form method="get" action="/admin/menu" class="co-admin-search" data-co-persist="search"><label>{{ tr('Найти блюдо','Тағамды табу') }}<input name="name" type="search" value="{{ search }}" maxlength="120"></label><button class="co-outline" type="submit">{{ tr('Найти','Іздеу') }}</button></form>
+  {% for d in data['items'] %}
+    <details class="co-editor co-dish-editor" id="dish-{{ d.id }}" {% if editing == d.id %}open{% endif %}>
+      <summary>
+        <span class="co-dish-row-photo" aria-hidden="true">{% if d.image_url %}<img src="{{ d.image_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">{% endif %}</span>
+        <span class="co-dish-row-title">{{ tr(d.name_ru,d.name_kk) }}<small>{{ categories_by_id.get(d.category_id,'') }} · {{ money(d.price_tiyn) }}{% if not d.image_url %} · {{ tr('Нет фото','Сурет жоқ') }}{% endif %}</small></span>
+        <span class="co-indicator{% if not d.available %} co-unavailable{% endif %}">{{ tr('В наличии','Қазір бар') if d.available else tr('Стоп-лист','Уақытша жоқ') }}</span>
+      </summary>
+      {{ dish_media(d) }}
+      {{ dish_form(d) }}
+      <button type="button" class="co-danger" data-delete="/api/admin/dishes/{{ d.id }}" data-object="{{ tr(d.name_ru,d.name_kk) }}">{{ tr('Удалить блюдо','Тағамды жою') }}</button>
+    </details>
+  {% else %}<p class="co-missing">{{ tr('Подходящих блюд нет.','Сәйкес тағам жоқ.') }}</p>{% endfor %}
+  {{ paging(data) }}
+{% elif tab == 'categories' %}
+  <details class="co-new" data-co-persist="new">{{ add_summary('Добавить категорию','Санат қосу') }}{{ category_form(none) }}</details>
+  {% for c in categories %}<details class="co-editor" id="category-{{ c.id }}" {% if editing == c.id %}open{% endif %}><summary><span>{{ tr(c.name_ru,c.name_kk) }}</span></summary>
+    {{ category_form(c) }}
+    <button type="button" class="co-danger" data-delete="/api/admin/categories/{{ c.id }}" data-object="{{ tr(c.name_ru,c.name_kk) }}">{{ tr('Удалить категорию','Санатты жою') }}</button>
+  </details>{% else %}<p class="co-missing">{{ tr('Категорий пока нет.','Әзірге санат жоқ.') }}</p>{% endfor %}
+{% else %}
+  <details class="co-new" data-co-persist="new">{{ add_summary('Добавить промокод','Промокод қосу') }}{{ promo_form(none) }}</details>
+  {% for p in promos %}<details class="co-editor" id="promo-{{ p.id }}" {% if editing == p.id %}open{% endif %}><summary><span>{{ p.code }}<small>{{ p.starts_on }} — {{ p.ends_on }}</small></span><span class="co-indicator{% if not p.active %} co-unavailable{% endif %}">{{ p.percent }}% · {{ tr('Включён','Қосулы') if p.active else tr('Выключен','Өшірулі') }}</span></summary>
+    {{ promo_form(p) }}
+    <button type="button" class="co-danger" data-delete="/api/admin/promos/{{ p.id }}" data-object="{{ p.code }}">{{ tr('Удалить промокод','Промокодты жою') }}</button>
+  </details>{% else %}<p class="co-missing">{{ tr('Промокодов пока нет.','Әзірге промокод жоқ.') }}</p>{% endfor %}
+{% endif %}
+</div>
+{% endblock %}

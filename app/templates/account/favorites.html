@@ -1,0 +1,18 @@
+{% extends "shared/shop-layout.html" %}
+{% from "shared/shop-parts.html" import crumb, dish_entry, empty with context %}
+{% block title %}{{ tr('Избранное','Таңдаулы') }} · Sera{% endblock %}
+{% block shop %}
+{{ crumb('/account','В личный кабинет','Жеке кабинетке') }}
+<header class="co-head"><h1>{{ tr('Избранные блюда','Таңдаулы тағамдар') }}</h1></header>
+{% set empty_favorites %}{{ empty(tr('Сохранённых блюд пока нет','Әзірге сақталған тағам жоқ'),tr('Добавляйте понравившиеся блюда в избранное на странице блюда.', 'Ұнаған тағамдарды оның бетіндегі батырмамен таңдаулыға қосыңыз.'), '/menu', tr('Открыть меню','Мәзірді ашу')) }}{% endset %}
+<div data-co-slot="favorites" tabindex="-1">
+{% if dishes %}
+  <div class="co-menu-list">{% for dish in dishes %}<div class="co-favorite-row">{{ dish_entry(dish) }}
+    <button type="button" class="co-plain" data-favorite="{{ dish.id }}" aria-pressed="true">{{ tr('Убрать из избранного','Таңдаулыдан алып тастау') }}</button>
+  </div>{% endfor %}</div>
+{% else %}
+  {{ empty_favorites }}
+{% endif %}
+</div>
+{% if dishes %}<template data-co-empty-favorites>{{ empty_favorites }}</template>{% endif %}
+{% endblock %}

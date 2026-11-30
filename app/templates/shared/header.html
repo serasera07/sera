@@ -1,0 +1,31 @@
+{% macro nav_link(key, url, label, current, local=false) %}
+  <a href="{{ url }}" data-section="{{ key }}"{% if local %} data-nav="{{ key }}"{% endif %}{% if local and key == 'home' %} class="back-link"{% endif %}{% if local and key == 'menu' %} data-inline-menu{% endif %}{% if current == key %} aria-current="page"{% endif %}>{{ label }}</a>
+{% endmacro %}
+
+{% macro primary_nav(current='', local=false) %}
+<div class="restaurant-switcher{% if local %} restaurant-switcher-local{% endif %}">
+  <nav class="restaurant-tabs" aria-label="{{ tr('Разделы ресторана', 'Мейрамхана бөлімдері') }}">
+    {{ nav_link('home', '#home' if local else '/', tr('О бистро', 'Бистро туралы'), current, local) }}
+    {{ nav_link('menu', '/menu', tr('Меню', 'Мәзір'), current, local) }}
+    {{ nav_link('contacts', '#contacts' if local else '/#contacts', tr('Контакты', 'Байланыс'), current, local) }}
+  </nav>
+</div>
+{% endmacro %}
+
+{% macro utility_nav(current='') %}
+<nav class="restaurant-utilities" aria-label="{{ tr('Кабинет, корзина и язык', 'Кабинет, себет және тіл') }}">
+  {{ nav_link('account', '/account', tr('Кабинет', 'Кабинет'), current) }}
+  {{ nav_link('cart', '/cart', tr('Корзина', 'Себет'), current) }}
+  <a data-language href="/language/{{ tr('kk','ru') }}?next={{ url_next }}" hreflang="{{ tr('kk','ru') }}" lang="{{ tr('kk','ru') }}">{{ tr('Қазақша', 'Русский') }}</a>
+</nav>
+{% endmacro %}
+
+{% macro restaurant_header(current='', local=false) %}
+<header class="restaurant-header" id="restaurant-header">
+  <div class="restaurant-header-inner">
+    <a class="restaurant-wordmark" href="{{ '#home' if local else '/' }}" aria-label="{{ tr('Sera, на главную', 'Sera, басты бет') }}">Sera</a>
+    {{ primary_nav(current, local) }}
+    {{ utility_nav(current) }}
+  </div>
+</header>
+{% endmacro %}

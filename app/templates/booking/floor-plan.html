@@ -1,0 +1,41 @@
+{% macro chair(x, y, angle) -%}
+<g class="paper-chair" transform="translate({{ x }} {{ y }}) rotate({{ angle }})">
+  <path d="M-12 7l-1-13q0-4 3-5 9-3 20 0 3 1 3 5L12 7q-11 3-24 0Z"/>
+  <path class="paper-chair-detail" d="M-11-6q1-2 3-2 8-2 16 0 3 0 3 2M-10-5l1 10m18-10L8 5"/>
+</g>
+{%- endmacro %}
+
+{% macro furniture(table) -%}
+<svg class="paper-furniture" viewBox="-61 -45 122 90" aria-hidden="true" focusable="false">
+  {% if table.shape == 'round' %}
+    {% set radius = 27 if table.capacity == 2 else 31 %}
+    {% set angles = [45,135,225,315] if table.capacity == 4 else ([125,305] if table.id == '01' else [90,270]) %}
+    {% for angle in angles %}<g transform="rotate({{ angle }})">{{ chair(0, -radius-1, 0) }}</g>{% endfor %}
+    {% set top %}<circle r="{{ radius }}"/>{% endset %}
+  {% else %}
+    {% set half_width = 45 if table.capacity == 8 else (38 if table.capacity == 6 else 33) %}
+    {% for x in ([-28,0,28] if table.capacity == 8 else [-16,16]) %}{{ chair(x,-25,0) }}{{ chair(x,25,180) }}{% endfor %}
+    {% if table.capacity >= 6 %}{{ chair(-half_width,0,270) }}{{ chair(half_width,0,90) }}{% endif %}
+    {% set top %}<rect x="-{{ half_width }}" y="-24" width="{{ half_width * 2 }}" height="48" rx="5"/>{% endset %}
+  {% endif %}
+  <g class="paper-tabletop">{{ top }}</g><g class="paper-table-hatching">{{ top }}</g>
+</svg>
+<span class="floor-plan-table-number" aria-hidden="true">{{ table.id }}</span>
+{%- endmacro %}
+
+{% macro initial_plan(tables, calendar, suggested) %}
+<div class="floor-plan floor-plan--paper">
+  <div class="floor-plan-canvas floor-plan-canvas--main" role="group" aria-label="{{ tr('Схема основного зала', 'Негізгі зал сызбасы') }}">
+    {% for t in tables if t.zone == 'main' %}
+      {% set status = calendar.statuses[t.id] %}
+      {% set status_name = {'available':tr('Свободен','Бос'), 'reserved':tr('Занят','Бос емес'), 'unavailable':tr('Недоступен','Қолжетімсіз')}[status] %}
+      <button type="button" class="floor-plan-table floor-plan-table--{{ t.shape }} floor-plan-table--{{ status }}"
+              data-paper-model="{{ t.id }}" data-table-id="{{ t.id }}" data-capacity="{{ t.capacity }}"
+              style="--table-x:{{ t.guestX }}%;--table-y:{{ t.guestY }}%"
+              aria-pressed="{{ 'true' if suggested and t.id == suggested.id else 'false' }}"
+              aria-label="{{ tr('Столик', 'Үстел') }} {{ t.id }} · {{ t.capacity }} {{ tr('места' if t.capacity < 5 else 'мест', 'орын') }} · {{ status_name }}"
+              {% if status != 'available' %}disabled{% endif %}>{{ furniture(t) }}</button>
+    {% endfor %}
+  </div>
+</div>
+{% endmacro %}

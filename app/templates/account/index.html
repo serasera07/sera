@@ -1,0 +1,11 @@
+{% extends 'shared/base.html' %}
+{% block title %}{{ tr('Мой кабинет','Жеке кабинет') }} · Sera{% endblock %}
+{% block content %}
+<div class="account-sheet">
+  <header class="account-head"><div><h1>{{ tr('Мой кабинет','Жеке кабинет') }}</h1><p>{{ user.name }} · {{ user.email }}</p></div><form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="text-action">{{ tr('Выйти','Шығу') }}</button></form></header>
+  <nav class="account-nav" aria-label="{{ tr('Разделы кабинета','Кабинет бөлімдері') }}"><a href="/orders">{{ tr('Мои предзаказы','Алдын ала тапсырыстарым') }} ↗</a><a href="/favorites">{{ tr('Избранные блюда','Таңдаулы тағамдар') }} ↗</a>{% if user.is_admin %}<a href="/#admin">{{ tr('Журнал хостес','Бронь журналы') }} ↗</a><a href="/admin/menu">{{ tr('Управление меню','Мәзірді басқару') }} ↗</a>{% endif %}</nav>
+  <section class="visits"><header><h2>{{ tr('Мои брони','Менің броньдарым') }}</h2><a class="wine-action" href="/#booking">{{ tr('Выбрать столик','Үстел таңдау') }} <span aria-hidden="true">→</span></a></header>
+  {% if visits %}<ul>{% for v in visits %}<li><div><strong>{{ v.date.strftime('%d.%m.%Y') }} · {{ v.time }}</strong><span>{{ tr('Основной зал','Негізгі зал') if v.zone=='main' else tr('Терраса','Терраса') }} · {{ tr('Стол','Үстел') }} {{ v.table_id }} · {{ tr('Гостей','Қонақ саны') }} {{ v.guests }}</span></div><span>{{ tr(*statuses[v.status]) }}</span><a href="/#reservation/{{ v.id }}">{{ tr('Открыть бронь','Броньды ашу') }} №{{ v.id }}</a></li>{% endfor %}</ul>
+  {% else %}<div class="account-empty"><p>{{ tr('У вас пока нет броней.', 'Әзірге броньдарыңыз жоқ.') }}</p><p>{{ tr('Бронировали без входа? Откройте личную ссылку из подтверждения и добавьте визит в кабинет.', 'Кірместен броньдадыңыз ба? Растаудағы жеке сілтемені ашып, броньды кабинетке қосыңыз.') }}</p></div>{% endif %}</section>
+</div>
+{% endblock %}

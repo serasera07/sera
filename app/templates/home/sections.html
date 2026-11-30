@@ -1,0 +1,52 @@
+<div class="about-editorial">
+  <section id="spaces" aria-labelledby="spaces-title">
+    <h2 id="spaces-title" tabindex="-1">{{ tr('Зал и терраса', 'Зал мен терраса') }}</h2>
+    <div class="about-rooms">
+      <article class="about-room">
+        <img class="about-room-photo" src="/assets/atelier-dining.webp" alt="{{ tr('Терракотовая банкетка и накрытые столы у высокого окна', 'Биік терезе жанындағы жұмсақ орындық пен жайылған үстелдер') }}" width="1200" height="800" loading="lazy" decoding="async">
+        <h3>{{ tr('Основной зал', 'Негізгі зал') }}</h3>
+        <p class="about-room-details">
+          <span>{{ tr('У окна и у бара', 'Терезе мен бар жанында') }}</span>
+          <span>{{ tr('до 8 гостей', '8 қонаққа дейін') }}</span>
+        </p>
+        <a class="about-room-link" href="#booking/main" aria-label="{{ tr('Выбрать столик в основном зале', 'Үстелді таңдау · Негізгі зал') }}">{{ tr('Выбрать столик', 'Үстелді таңдау') }} <span class="ui-icon" aria-hidden="true">arrow_forward</span></a>
+      </article>
+      <article class="about-room">
+        <img class="about-room-photo" src="/assets/atelier-terrace.webp" alt="{{ tr('Столики под деревянной перголой с виноградной лозой', 'Жүзім өрілген ағаш қалқа астындағы үстелдер') }}" width="1200" height="800" loading="lazy" decoding="async">
+        <h3>{{ tr('Терраса', 'Терраса') }}</h3>
+        <p class="about-room-details">
+          <span>{{ tr('Под перголой', 'Қалқа астында') }}</span>
+          <span>{{ tr('до 6 гостей', '6 қонаққа дейін') }}</span>
+        </p>
+        <a class="about-room-link" href="#booking/terrace" aria-label="{{ tr('Выбрать столик на террасе', 'Үстелді таңдау · Терраса') }}">{{ tr('Выбрать столик', 'Үстелді таңдау') }} <span class="ui-icon" aria-hidden="true">arrow_forward</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section id="season-menu" class="about-season" aria-labelledby="season-menu-title">
+    <h2 id="season-menu-title" tabindex="-1">{{ tr('Меню сезона', 'Маусым мәзірі') }}</h2>
+    {% if featured_dishes %}
+    <ul class="about-menu" role="list">
+      {% for dish in featured_dishes %}
+      <li>
+        <a href="/menu/{{ dish.id }}">
+          <img src="{{ dish.image_url }}" width="48" height="48" loading="lazy" decoding="async" alt="">
+          <span class="about-dish-name">{{ tr(dish.name_ru, dish.name_kk) }}</span>
+          <span class="about-price">{{ "{:,.2f}".format(dish.price_tiyn / 100).replace(",", " ").removesuffix(".00").replace(".", ",") }} ₸</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <a class="about-text-link" href="/menu" data-inline-menu>{{ tr('Всё меню', 'Толық мәзір') }} <span class="ui-icon" aria-hidden="true">arrow_forward</span></a>
+  </section>
+</div>
+
+<section id="contacts" class="about-visit" aria-labelledby="visit-title">
+  <h2 id="visit-title" tabindex="-1">{{ tr('Контакты', 'Байланыс') }}</h2>
+  <dl class="about-contacts">
+    <div><dt>{{ tr('Ориентир', 'Бағдар') }}</dt><dd>{{ tr('Кокшетау, набережная', 'Көкшетау, жағалау') }}</dd></div>
+    <div><dt>{{ tr('Часы работы', 'Жұмыс уақыты') }}</dt><dd>{{ tr('Ежедневно', 'Күн сайын') }}, <span class="about-hours">17:00–22:00</span></dd></div>
+    <div><dt>{{ tr('Почта', 'Электрондық пошта') }}</dt><dd><a href="mailto:sera@sera.com">sera@sera.com</a></dd></div>
+  </dl>
+</section>

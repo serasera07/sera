@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="390" viewBox="0 0 720 390" preserveAspectRatio="none" fill="none">
+  <defs>
+    <pattern id="laths" patternUnits="userSpaceOnUse" width="20" height="26" patternTransform="skewX(-16)">
+      <path d="M1 0v26m3-26v26" stroke="#716452" stroke-width="1"/>
+    </pattern>
+    <path id="post" d="M-5-5H5V5H-5z" fill="#6b5b49" stroke="#4d4439" stroke-width="1.2"/>
+    <path id="blade" d="M0 0q-7-5-4-14Q2-8 0 0Z" fill="#ebe5d5" stroke="#675f4e" stroke-width="1"/>
+    <g id="sprig">
+      <path d="M0 0q-2-17 8-39M0-2q1-12-9-27m10 12q8-11 16-14" stroke="#675f4e" stroke-width="1.1"/>
+      <use href="#blade" transform="translate(7 -36) rotate(35)"/><use href="#blade" transform="translate(4 -26) rotate(-13)"/>
+      <use href="#blade" transform="translate(2 -21) rotate(64)"/><use href="#blade" transform="translate(-3 -17) rotate(-40)"/>
+      <use href="#blade" transform="translate(-8 -26) rotate(-20)"/><use href="#blade" transform="translate(15 -29) rotate(69)"/>
+      <use href="#blade" transform="translate(-1 -7) rotate(-54)"/><use href="#blade" transform="translate(6 -21) rotate(45)"/>
+    </g>
+  </defs>
+  <g id="terrace-railing" stroke="#52493e" stroke-linejoin="round">
+    <path d="M289 362H14V16h692v346H389" stroke-width="3"/>
+    <path d="M289 356H20V22h680v334H389" stroke-width="1"/>
+    <path d="M288 367H9V11h702v356H389" stroke-width="1"/>
+    <g stroke-width="1.15">
+      <path d="M10 90h10m-10 3h10m-10 69h10m-10 3h10m-10 71h10m-10 3h10m-10 71h10m-10 3h10M700 90h10m-10 3h10m-10 69h10m-10 3h10m-10 71h10m-10 3h10m-10 71h10m-10 3h10"/>
+      <path d="M84 356v10m3-10v10m72-10v10m3-10v10m69-10v10m3-10v10m217-10v10m3-10v10m72-10v10m3-10v10m69-10v10m3-10v10"/>
+    </g>
+    <use href="#post" x="15" y="16"/><use href="#post" x="705" y="16"/>
+    <use href="#post" x="15" y="190"/><use href="#post" x="705" y="190"/>
+    <use href="#post" x="15" y="361"/><use href="#post" x="705" y="361"/>
+    <use href="#post" x="289" y="361"/><use href="#post" x="389" y="361"/>
+  </g>
+  <g id="pergola" stroke="#5c5041">
+    <path d="M37 21h647v29H37z" fill="#ece4d5" stroke-width="1.25"/>
+    <path d="M39 23h643v24H39z" fill="url(#laths)" stroke-width=".8"/>
+    <path d="M34 48h653v5H34z" fill="#dacebc" stroke-width="1.25"/>
+    <use href="#post" x="39" y="51"/><use href="#post" x="359" y="51"/><use href="#post" x="682" y="51"/>
+  </g>
+  <g id="herb-borders">
+    <g stroke="#695d4b" stroke-linejoin="round">
+      <path d="M22 221h20v111H22zm656-150h19v115h-19z" fill="#e7dfce" stroke-width="1.15"/>
+      <path d="M26 224h12v105H26zm656-150h11v109h-11z" stroke-width=".7"/>
+    </g>
+    <use href="#sprig" transform="translate(33 318) rotate(38) scale(.85)"/>
+    <use href="#sprig" transform="translate(30 290) rotate(70) scale(.77)"/>
+    <use href="#sprig" transform="translate(32 254) rotate(27) scale(.76)"/>
+    <use href="#sprig" transform="translate(686 103) rotate(-38) scale(.9)"/>
+    <use href="#sprig" transform="translate(685 133) rotate(-60) scale(.74)"/>
+    <use href="#sprig" transform="translate(688 165) rotate(-32) scale(.9)"/>
+  </g>
+  <g id="steps" stroke="#645846" stroke-width="1.2">
+    <path d="M289 364v15h100v-15m-100 5h100m-100 5h100"/>
+  </g>
+</svg>
